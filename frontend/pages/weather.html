@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Alerts - AgriTech GenAI</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+    <!-- Global Alert Banner -->
+    <div id="globalAlertBanner" class="alert-banner hidden">
+        <div class="alert-banner-content">
+            <span class="alert-banner-icon">⚠️</span>
+            <span class="alert-banner-message">Loading alerts...</span>
+            <button class="alert-banner-close" aria-label="Close">×</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <span class="logo-text">AgriTech GenAI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" data-translate="navHome">Home</a></li>
+                <li><a href="crop.html" data-translate="navCrop">Crop Advisory</a></li> 
+                <li><a href="weather.html" class="active" data-translate="navWeather">Weather Alerts</a></li>
+                <li><a href="fertilizer.html" data-translate="navFertilizer">Fertilizer Guide</a></li>
+                <li><a href="market.html" data-translate="navMarket">Market Prices</a></li>
+                <li><a href="alerts.html" data-translate="navAlerts">Alerts</a></li>
+                <li><a href="about.html" data-translate="navAbout">About</a></li>
+            </ul>
+            <div class="language-selectors">
+                <div class="language-selector-group">
+                    <label for="uiLanguageSelector">🌐 UI:</label>
+                    <select id="uiLanguageSelector">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="bh">भोजपुरी</option>
+                        <option value="mt">मैथिली</option>
+                    </select>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">🌦️ Weather-Based Alerts</h1>
+            <p class="page-subtitle">AI-explained weather conditions with preventive farming advice</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <div class="form-card">
+                <h2>Enter Your Location</h2>
+                <form id="weatherForm">
+                    <div class="form-group">
+                        <label for="location" data-translate="labelLocation">Location (State/District) *</label>
+                        <input type="text" id="location" name="location" data-translate-placeholder="placeholderLocation" placeholder="e.g., Punjab, Haryana or Ludhiana, Punjab" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiLanguageSelector" data-translate="aiLanguageLabel">AI Response Language</label>
+                        <select id="aiLanguageSelector">
+                            <option value="en" data-translate="aiLanguageEnglish">English</option>
+                            <option value="hi" data-translate="aiLanguageHindi">Hindi</option>
+                            <option value="bh" data-translate="aiLanguageBhojpuri">Bhojpuri</option>
+                            <option value="mt" data-translate="aiLanguageMaithili">Maithili</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <span class="btn-text" data-translate="btnGetAlert">Get Weather Alert</span>
+                        <span class="btn-loader" style="display: none;">⏳</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3>Weather Alert & Advisory</h3>
+                        <span class="ai-badge">🤖 AI Generated</span>
+                    </div>
+                    
+                    <div id="weatherData" class="weather-data">
+                        <!-- Weather data will be inserted here -->
+                    </div>
+                    
+                    <div id="resultContent" class="result-content">
+                        <!-- AI explanation will be inserted here -->
+                    </div>
+                    
+                    <div class="disclaimer-box">
+                        <p><strong>⚠️ Disclaimer:</strong> This is an AI-generated advisory based on mock weather data. For accurate forecasts, consult official weather services.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-card">
+                    <div class="error-icon">❌</div>
+                    <h3>Oops! Something went wrong</h3>
+                    <p id="errorMessage"></p>
+                    <button onclick="document.getElementById('errorSection').style.display='none'" class="btn btn-secondary">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AgriTech GenAI Platform by eco-innovaters. Built for Indian Farmers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/alerts.js"></script>
+    <script src="../js/response-formatter.js"></script>
+    <script src="../js/animations.js"></script>
+    <script>
+        // Initialize AI language selector
+        document.addEventListener('DOMContentLoaded', function() {
+            const aiLangSelector = document.getElementById('aiLanguageSelector');
+            if (aiLangSelector) {
+                const savedLang = localStorage.getItem('aiLanguage') || 'en';
+                aiLangSelector.value = savedLang;
+                aiLangSelector.addEventListener('change', function() {
+                    localStorage.setItem('aiLanguage', this.value);
+                });
+            }
+        });
+        
+        document.getElementById('weatherForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const location = document.getElementById('location').value;
+            const aiLanguage = document.getElementById('aiLanguageSelector')?.value || 'en';
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const btnText = btn.querySelector('.btn-text');
+            const btnLoader = btn.querySelector('.btn-loader');
+            
+            // Show loading
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline';
+            btn.disabled = true;
+            
+            // Hide previous results/errors
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('errorSection').style.display = 'none';
+            
+            try {
+                const data = await getWeatherAlert(location, aiLanguage);
+                
+                if (data.success) {
+                    // Display weather data
+                    const weatherDataDiv = document.getElementById('weatherData');
+                    weatherDataDiv.innerHTML = `
+                        <div class="weather-grid">
+                            <div class="weather-item">
+                                <span class="weather-label">Temperature:</span>
+                                <span class="weather-value">${data.weather_data.temperature}</span>
+                            </div>
+                            <div class="weather-item">
+                                <span class="weather-label">Humidity:</span>
+                                <span class="weather-value">${data.weather_data.humidity}</span>
+                            </div>
+                            <div class="weather-item">
+                                <span class="weather-label">Rainfall:</span>
+                                <span class="weather-value">${data.weather_data.rainfall_probability}</span>
+                            </div>
+                            <div class="weather-item">
+                                <span class="weather-label">Condition:</span>
+                                <span class="weather-value">${data.weather_data.condition}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Display AI explanation with structured format
+                    document.getElementById('resultsSection').style.display = 'block';
+                    const resultContent = document.getElementById('resultContent');
+                    resultContent.innerHTML = '';
+                    
+                    formatStructuredResponse(data.explanation, resultContent);
+                } else {
+                    throw new Error(data.message || 'Failed to get weather alert');
+                }
+            } catch (error) {
+                document.getElementById('errorSection').style.display = 'block';
+                document.getElementById('errorMessage').textContent = error.message || 'Please check your connection and try again.';
+            } finally {
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriTech GenAI - AI-Powered Farming Intelligence</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+    <!-- Global Alert Banner -->
+    <div id="globalAlertBanner" class="alert-banner hidden">
+        <div class="alert-banner-content">
+            <span class="alert-banner-icon">⚠️</span>
+            <span class="alert-banner-message">Loading alerts...</span>
+            <button class="alert-banner-close" aria-label="Close">×</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <span class="logo-text">AgriTech GenAI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active" data-translate="navHome">Home</a></li>
+                <li><a href="crop.html" data-translate="navCrop">Crop Advisory</a></li>
+                <li><a href="weather.html" data-translate="navWeather">Weather Alerts</a></li>
+                <li><a href="fertilizer.html" data-translate="navFertilizer">Fertilizer Guide</a></li>
+                <li><a href="market.html" data-translate="navMarket">Market Prices</a></li>
+                <li><a href="alerts.html" data-translate="navAlerts">Alerts</a></li>
+                <li><a href="about.html" data-translate="navAbout">About</a></li>
+            </ul>
+            <div class="language-selectors">
+                <div class="language-selector-group">
+                    <label for="uiLanguageSelector">🌐 UI:</label>
+                    <select id="uiLanguageSelector">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="bh">भोजपुरी</option>
+                        <option value="mt">मैथिली</option>
+                    </select>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title fade-in">AI-Powered Farming Intelligence</h1>
+            <p class="hero-subtitle fade-in-delay">Empowering Indian Farmers with GenAI Technology</p>
+            <div class="hero-buttons fade-in-delay-2">
+                <a href="crop.html" class="btn btn-primary pulse">Get Crop Advice</a>
+                <a href="weather.html" class="btn btn-secondary">Check Weather</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="floating-icon">🌾</div>
+            <div class="floating-icon delay-1">🚜</div>
+            <div class="floating-icon delay-2">🌦️</div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <div class="container">
+            <h2 class="section-title">The Challenge</h2>
+            <div class="problem-grid">
+                <div class="problem-card slide-in-left">
+                    <div class="card-icon">❓</div>
+                    <h3>Limited Access to Expert Advice</h3>
+                    <p>Small farmers struggle to get timely, localized agricultural guidance</p>
+                </div>
+                <div class="problem-card slide-in-up">
+                    <div class="card-icon">🌦️</div>
+                    <h3>Weather Uncertainty</h3>
+                    <p>Unpredictable weather patterns affect crop planning and protection</p>
+                </div>
+                <div class="problem-card slide-in-right">
+                    <div class="card-icon">💰</div>
+                    <h3>Market Price Volatility</h3>
+                    <p>Farmers lack insights on optimal selling times and market trends</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution-section">
+        <div class="container">
+            <h2 class="section-title">Our AI Solution</h2>
+            <div class="solution-grid">
+                <div class="solution-card hover-lift">
+                    <div class="card-icon large">🌱</div>
+                    <h3>Crop Advisory</h3>
+                    <p>Get personalized crop advice based on location, season, and crop type</p>
+                    <a href="crop.html" class="card-link">Try Now →</a>
+                </div>
+                <div class="solution-card hover-lift">
+                    <div class="card-icon large">🌦️</div>
+                    <h3>Weather Alerts</h3>
+                    <p>AI-explained weather conditions with preventive farming advice</p>
+                    <a href="weather.html" class="card-link">Check Weather →</a>
+                </div>
+                <div class="solution-card hover-lift">
+                    <div class="card-icon large">🧪</div>
+                    <h3>Fertilizer Guide</h3>
+                    <p>Smart fertilizer recommendations with dosage and timing guidance</p>
+                    <a href="fertilizer.html" class="card-link">Get Guidance →</a>
+                </div>
+                <div class="solution-card hover-lift">
+                    <div class="card-icon large">💰</div>
+                    <h3>Market Insights</h3>
+                    <p>AI-explained price trends and selling strategy advice</p>
+                    <a href="market.html" class="card-link">View Insights →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Farming?</h2>
+                <p>Join thousands of farmers using AI to make smarter agricultural decisions</p>
+                <a href="crop.html" class="btn btn-large pulse">Start Your Journey</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AgriTech GenAI Platform by eco-innovaters. Built for Indian Farmers.</p>
+            <p class="disclaimer">AI-generated advisories are for guidance only. Consult local experts for critical decisions.</p>
+        </div>
+    </footer>
+
+    <script src="../js/ui.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/alerts.js"></script>
+    <script src="../js/animations.js"></script>
+</body>
+</html>
+
+

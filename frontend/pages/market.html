@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Prices - AgriTech GenAI</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Global Alert Banner -->
+    <div id="globalAlertBanner" class="alert-banner hidden">
+        <div class="alert-banner-content">
+            <span class="alert-banner-icon">⚠️</span>
+            <span class="alert-banner-message">Loading alerts...</span>
+            <button class="alert-banner-close" aria-label="Close">×</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <span class="logo-text">AgriTech GenAI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" data-translate="navHome">Home</a></li>
+                <li><a href="crop.html" data-translate="navCrop">Crop Advisory</a></li>
+                <li><a href="weather.html" data-translate="navWeather">Weather Alerts</a></li>
+                <li><a href="fertilizer.html" data-translate="navFertilizer">Fertilizer Guide</a></li>
+                <li><a href="market.html" class="active" data-translate="navMarket">Market Prices</a></li>
+                <li><a href="alerts.html" data-translate="navAlerts">Alerts</a></li>
+                <li><a href="about.html" data-translate="navAbout">About</a></li>
+            </ul>
+            <div class="language-selectors">
+                <div class="language-selector-group">
+                    <label for="uiLanguageSelector">🌐 UI:</label>
+                    <select id="uiLanguageSelector">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="bh">भोजपुरी</option>
+                        <option value="mt">मैथिली</option>
+                    </select>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">💰 Market Price Insights</h1>
+            <p class="page-subtitle">AI-explained price trends and selling strategy advice</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <div class="form-card">
+                <h2>Enter Market Details</h2>
+                <form id="marketForm">
+                    <div class="form-group">
+                        <label for="crop" data-translate="labelCropName">Crop Name *</label>
+                        <select id="crop" name="crop" required>
+                            <option value="">Select a crop</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Wheat">Wheat</option>
+                            <option value="Maize">Maize (Corn)</option>
+                            <option value="Cotton">Cotton</option>
+                            <option value="Sugarcane">Sugarcane</option>
+                            <option value="Soybean">Soybean</option>
+                            <option value="Potato">Potato</option>
+                            <option value="Tomato">Tomato</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="marketDistrict" data-translate="labelMarketDistrict">Market/District *</label>
+                        <input type="text" id="marketDistrict" name="marketDistrict" data-translate-placeholder="placeholderMarket" placeholder="e.g., Ludhiana, Punjab or Delhi Mandi" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiLanguageSelector" data-translate="aiLanguageLabel">AI Response Language</label>
+                        <select id="aiLanguageSelector">
+                            <option value="en" data-translate="aiLanguageEnglish">English</option>
+                            <option value="hi" data-translate="aiLanguageHindi">Hindi</option>
+                            <option value="bh" data-translate="aiLanguageBhojpuri">Bhojpuri</option>
+                            <option value="mt" data-translate="aiLanguageMaithili">Maithili</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <span class="btn-text" data-translate="btnGetInsights">Get Market Insights</span>
+                        <span class="btn-loader" style="display: none;">⏳</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <!-- Chart Container -->
+                <div class="chart-container">
+                    <h3>Price Trend Chart</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3>Market Price Insights</h3>
+                        <div class="header-actions">
+                            <button id="speakBtn" class="tts-button" aria-label="Read insights aloud">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path>
+                                </svg>
+                            </button>
+                            <span class="ai-badge">🤖 AI Generated</span>
+                        </div>
+                    </div>
+                    
+                    <div id="priceData" class="price-data">
+                        <!-- Price data will be inserted here -->
+                    </div>
+                    
+                    <div id="resultContent" class="result-content">
+                        <!-- AI insights will be inserted here -->
+                    </div>
+                    
+                    <div class="disclaimer-box warning">
+                        <p><strong>⚠️ IMPORTANT:</strong> <span id="disclaimerText"></span></p>
+                        <p><strong>Risk Warning:</strong> <span id="riskWarning"></span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-card">
+                    <div class="error-icon">❌</div>
+                    <h3>Oops! Something went wrong</h3>
+                    <p id="errorMessage"></p>
+                    <button onclick="document.getElementById('errorSection').style.display='none'" class="btn btn-secondary">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AgriTech GenAI Platform by eco-innovaters. Built for Indian Farmers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/alerts.js"></script>
+    <script src="../js/animations.js"></script>
+    <script src="../js/custom-dropdown.js"></script>
+    <script src="../js/text-to-speech.js"></script>
+    <script>
+        let priceChart = null;
+        
+        // Initialize AI language selector and dropdown
+        document.addEventListener('DOMContentLoaded', function() {
+            const aiLangSelector = document.getElementById('aiLanguageSelector');
+            if (aiLangSelector) {
+                const savedLang = localStorage.getItem('aiLanguage') || 'en';
+                aiLangSelector.value = savedLang;
+                aiLangSelector.addEventListener('change', function() {
+                    localStorage.setItem('aiLanguage', this.value);
+                });
+            }
+            setupCustomDropdown(document.getElementById('crop'), true);
+        });
+        
+        document.getElementById('marketForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            stopSpeaking();
+
+            const crop = document.getElementById('crop').value;
+            const marketDistrict = document.getElementById('marketDistrict').value;
+            const aiLanguage = document.getElementById('aiLanguageSelector').value;
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const btnText = btn.querySelector('.btn-text');
+            const btnLoader = btn.querySelector('.btn-loader');
+            
+            // Show loading
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline';
+            btn.disabled = true;
+            
+            // Hide previous results/errors
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('errorSection').style.display = 'none';
+            
+            try {
+                const data = await getMarketInsights(crop, marketDistrict, aiLanguage);
+                
+                if (data.success) {
+                    // Generate mock price data for chart
+                    const mockPriceData = generateMockPriceData();
+                    
+                    // Display chart first
+                    displayPriceChart(mockPriceData);
+                    
+                    // Display price data
+                    const priceDataDiv = document.getElementById('priceData');
+                    priceDataDiv.innerHTML = `
+                        <div class="price-grid">
+                            <div class="price-item">
+                                <span class="price-label">Current Price Range:</span>
+                                <span class="price-value">${data.price_data.current_price_range}</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Trend:</span>
+                                <span class="price-value">${data.price_data.trend}</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Market Activity:</span>
+                                <span class="price-value">${data.price_data.market_activity}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Display AI insights with structured format
+                    document.getElementById('resultsSection').style.display = 'block';
+                    const resultContent = document.getElementById('resultContent');
+                    resultContent.innerHTML = '';
+                    resultContent.textContent = data.insights;
+                    
+                    formatStructuredResponse(data.insights, resultContent);
+                    
+                    // Display disclaimers
+                    document.getElementById('disclaimerText').textContent = data.disclaimer;
+                    document.getElementById('riskWarning').textContent = data.risk_warning || '';
+                } else {
+                    throw new Error(data.message || 'Failed to get market insights');
+                }
+            } catch (error) {
+                document.getElementById('errorSection').style.display = 'block';
+                document.getElementById('errorMessage').textContent = error.message || 'Please check your connection and try again.';
+            } finally {
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+                btn.disabled = false;
+            }
+        });
+        
+        // Text-to-Speech handler
+        document.getElementById('speakBtn').addEventListener('click', () => {
+            const speakBtn = document.getElementById('speakBtn');
+            const resultContent = document.getElementById('resultContent');
+            const advisoryText = resultContent.textContent;
+            const aiLanguage = document.getElementById('aiLanguageSelector').value;
+
+            if (isSpeaking()) {
+                stopSpeaking();
+            } else {
+                speak(advisoryText, aiLanguage, () => {
+                    speakBtn.classList.remove('speaking');
+                });
+                speakBtn.classList.add('speaking');
+            }
+        });
+
+        // Generate mock price data for chart
+        function generateMockPriceData() {
+            const days = [];
+            const prices = [];
+            const basePrice = 2500;
+            
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                days.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+                
+                // Simulate price fluctuation
+                const variation = (Math.random() - 0.5) * 500;
+                prices.push(Math.round(basePrice + variation));
+            }
+            
+            return { days, prices };
+        }
+        
+        // Display price chart using Chart.js
+        function displayPriceChart(data) {
+            const ctx = document.getElementById('priceChart');
+            if (!ctx) return;
+            
+            // Destroy existing chart if it exists
+            if (priceChart) {
+                priceChart.destroy();
+            }
+            
+            priceChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.days,
+                    datasets: [{
+                        label: 'Price (₹/quintal)',
+                        data: data.prices,
+                        borderColor: '#2d8659',
+                        backgroundColor: 'rgba(45, 134, 89, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        pointBackgroundColor: '#2d8659',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            title: {
+                                display: true,
+                                text: 'Price (₹/quintal)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + value.toLocaleString('en-IN');
+                                }
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Date'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Format structured AI response
+        function formatStructuredResponse(text, element) {
+            const sections = {
+                actions: /✅\s*What you should do:([\s\S]*?)(?=📌|⚠️|🌱|$)/i,
+                why: /📌\s*Why this matters:([\s\S]*?)(?=⚠️|🌱|$)/i,
+                warning: /⚠️\s*Warning:([\s\S]*?)(?=🌱|$)/i,
+                tip: /🌱\s*Tip:([\s\S]*?)$/i
+            };
+            
+            let html = '<div class="structured-response">';
+            
+            const actionsMatch = text.match(sections.actions);
+            if (actionsMatch) {
+                const actionsText = actionsMatch[1].trim();
+                const actionItems = actionsText.split(/[•\-\*]/).filter(item => item.trim());
+                html += '<div class="structured-section"><h4>✅ What you should do:</h4><ul>';
+                actionItems.forEach(item => {
+                    if (item.trim()) html += `<li>${item.trim()}</li>`;
+                });
+                html += '</ul></div>';
+            }
+            
+            const whyMatch = text.match(sections.why);
+            if (whyMatch) {
+                html += `<div class="structured-section"><h4>📌 Why this matters:</h4><p>${whyMatch[1].trim()}</p></div>`;
+            }
+            
+            const warningMatch = text.match(sections.warning);
+            if (warningMatch) {
+                html += `<div class="structured-section"><h4>⚠️ Warning:</h4><p>${warningMatch[1].trim()}</p></div>`;
+            }
+            
+            const tipMatch = text.match(sections.tip);
+            if (tipMatch) {
+                html += `<div class="structured-section"><h4>🌱 Tip:</h4><p>${tipMatch[1].trim()}</p></div>`;
+            }
+            
+            if (!actionsMatch && !whyMatch && !warningMatch && !tipMatch) {
+                html = `<div class="result-content">${text.replace(/\n/g, '<br>')}</div>`;
+            } else {
+                html += '</div>';
+            }
+            
+            element.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
+
+

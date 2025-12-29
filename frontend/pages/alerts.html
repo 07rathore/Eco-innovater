@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerts - AgriTech GenAI</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+    <!-- Global Alert Banner (hidden on alerts page) -->
+    <div id="globalAlertBanner" class="alert-banner hidden" style="display: none;">
+        <div class="alert-banner-content">
+            <span class="alert-banner-icon">⚠️</span>
+            <span class="alert-banner-message">Loading alerts...</span>
+            <button class="alert-banner-close" aria-label="Close">×</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <span class="logo-text">AgriTech GenAI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="crop.html">Crop Advisory</a></li>
+                <li><a href="weather.html">Weather Alerts</a></li>
+                <li><a href="fertilizer.html">Fertilizer Guide</a></li>
+                <li><a href="market.html">Market Prices</a></li>
+                <li><a href="alerts.html" class="active">Alerts</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+            <div class="language-selectors">
+                <div class="language-selector-group">
+                    <label for="uiLanguageSelector">🌐 UI:</label>
+                    <select id="uiLanguageSelector">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="bh">भोजपुरी</option>
+                        <option value="mt">मैथिली</option>
+                    </select>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title" data-translate-key="titleAlerts">Farmer Alert System</h1>
+            <p class="page-subtitle" data-translate-key="subtitleAlerts">Important alerts and notifications for farmers</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <div class="form-card">
+                <h2>Get Location-Specific Alerts</h2>
+                <form id="alertForm">
+                    <div class="form-group">
+                        <label for="location">Location (Optional)</label>
+                        <input type="text" id="location" name="location" placeholder="e.g., Punjab, Haryana or Ludhiana, Punjab">
+                    </div>
+                    <div class="form-group">
+                        <label for="aiLanguageSelector">AI Response Language</label>
+                        <select id="aiLanguageSelector">
+                            <option value="en">English</option>
+                            <option value="hi">Hindi</option>
+                            <option value="bh">Bhojpuri</option>
+                            <option value="mt">Maithili</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <span class="btn-text">Load All Alerts</span>
+                        <span class="btn-loader" style="display: none;">⏳</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Alerts Display Section -->
+            <div id="alertsSection" class="results-section" style="display: none;">
+                <h2 style="margin-bottom: 1.5rem;">Current Alerts</h2>
+                <div id="alertsContainer">
+                    <!-- Alerts will be inserted here -->
+                </div>
+                <div class="disclaimer-box">
+                    <p><strong>⚠️ Disclaimer:</strong> <span id="disclaimerText">This is an AI-generated alert based on mock data. For accurate alerts, consult official weather and market services.</span></p>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-card">
+                    <div class="error-icon">❌</div>
+                    <h3>Oops! Something went wrong</h3>
+                    <p id="errorMessage"></p>
+                    <button onclick="document.getElementById('errorSection').style.display='none'" class="btn btn-secondary">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AgriTech GenAI Platform by eco-innovaters. Built for Indian Farmers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/alerts.js"></script>
+    <script src="../js/animations.js"></script>
+    <script>
+        // Load alerts on page load
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Auto-load alerts on page load
+            await loadAlerts();
+        });
+
+        // Form submission
+        document.getElementById('alertForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await loadAlerts();
+        });
+
+        async function loadAlerts() {
+            const location = document.getElementById('location').value.trim() || null;
+            const aiLang = document.getElementById('aiLanguageSelector').value;
+            
+            const btn = document.querySelector('#alertForm button[type="submit"]');
+            const btnText = btn.querySelector('.btn-text');
+            const btnLoader = btn.querySelector('.btn-loader');
+            
+            // Show loading
+            btnText.style.display = 'none';
+            btnLoader.style.display = 'inline';
+            btn.disabled = true;
+            
+            // Hide previous results/errors
+            document.getElementById('alertsSection').style.display = 'none';
+            document.getElementById('errorSection').style.display = 'none';
+            
+            try {
+                const response = await getFarmerAlerts(location, aiLang, true);
+                
+                if (response.success && response.alerts) {
+                    displayAlerts(response.alerts);
+                    document.getElementById('alertsSection').style.display = 'block';
+                    if (response.disclaimer) {
+                        document.getElementById('disclaimerText').textContent = response.disclaimer;
+                    }
+                } else {
+                    throw new Error(response.message || 'Failed to load alerts');
+                }
+            } catch (error) {
+                document.getElementById('errorSection').style.display = 'block';
+                document.getElementById('errorMessage').textContent = error.message || 'Please check your connection and try again.';
+            } finally {
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+                btn.disabled = false;
+            }
+        }
+
+        function displayAlerts(alerts) {
+            const container = document.getElementById('alertsContainer');
+            container.innerHTML = '';
+            
+            alerts.forEach(alert => {
+                const alertCard = document.createElement('div');
+                alertCard.className = `alert-card ${alert.priority}-priority`;
+                
+                alertCard.innerHTML = `
+                    <div class="alert-card-header">
+                        <span class="alert-card-icon">${alert.icon}</span>
+                        <h3 class="alert-card-title">${alert.title}</h3>
+                    </div>
+                    <p class="alert-card-message">${alert.message}</p>
+                    ${alert.location ? `<p class="alert-card-location">📍 Location: ${alert.location}</p>` : ''}
+                `;
+                
+                container.appendChild(alertCard);
+            });
+        }
+    </script>
+</body>
+</html>
+
+

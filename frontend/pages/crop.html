@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Advisory - AgriTech GenAI</title>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body>
+    <!-- Global Alert Banner -->
+    <div id="globalAlertBanner" class="alert-banner hidden">
+        <div class="alert-banner-content">
+            <span class="alert-banner-icon">⚠️</span>
+            <span class="alert-banner-message">Loading alerts...</span>
+            <button class="alert-banner-close" aria-label="Close">×</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <span class="logo-text">AgriTech GenAI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" data-translate="navHome">Home</a></li>
+                <li><a href="crop.html" class="active" data-translate="navCrop">Crop Advisory</a></li>
+                <li><a href="weather.html" data-translate="navWeather">Weather Alerts</a></li>
+                <li><a href="fertilizer.html" data-translate="navFertilizer">Fertilizer Guide</a></li>
+                <li><a href="market.html" data-translate="navMarket">Market Prices</a></li>
+                <li><a href="alerts.html" data-translate="navAlerts">Alerts</a></li>
+                <li><a href="about.html" data-translate="navAbout">About</a></li>
+            </ul>
+            <div class="language-selectors">
+                <div class="language-selector-group">
+                    <label for="uiLanguageSelector">🌐 UI:</label>
+                    <select id="uiLanguageSelector">
+                        <option value="en">English</option>
+                        <option value="hi">हिंदी</option>
+                        <option value="bh">भोजपुरी</option>
+                        <option value="mt">मैथिली</option>
+                    </select>
+                </div>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title" data-translate-key="titleCrop">🌱 AI Crop Advisory</h1>
+            <p class="page-subtitle" data-translate-key="subtitleCrop">Get personalized farming advice powered by Google Gemini AI</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+        <div class="container">
+            <div class="form-card">
+                <h2>Enter Your Crop Details</h2>
+                <form id="cropForm">
+                    <div class="form-group">
+                        <label for="cropName" data-translate="labelCropName">Crop Name *</label>
+                        <select id="cropName" name="cropName" required>
+                            <option value="">Select a crop</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Wheat">Wheat</option>
+                            <option value="Maize">Maize (Corn)</option>
+                            <option value="Cotton">Cotton</option>
+                            <option value="Sugarcane">Sugarcane</option>
+                            <option value="Soybean">Soybean</option>
+                            <option value="Potato">Potato</option>
+                            <option value="Tomato">Tomato</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location" data-translate="labelLocation">Location (State/District) *</label>
+                        <input type="text" id="location" name="location" data-translate-placeholder="placeholderLocation" placeholder="e.g., Punjab, Haryana or Ludhiana, Punjab" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="monthSeason" data-translate="labelMonthSeason">Month/Season *</label>
+                        <select id="monthSeason" name="monthSeason" required>
+                            <option value="">Select a month or season</option>
+                            <option value="January">January</option>
+                            <option value="February">February</option>
+                            <option value="March">March</option>
+                            <option value="April">April</option>
+                            <option value="May">May</option>
+                            <option value="June">June</option>
+                            <option value="July">July</option>
+                            <option value="August">August</option>
+                            <option value="September">September</option>
+                            <option value="October">October</option>
+                            <option value="November">November</option>
+                            <option value="December">December</option>
+                            <option value="Kharif">Kharif Season</option>
+                            <option value="Rabi">Rabi Season</option>
+                            <option value="Zaid">Zaid Season</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiLanguageSelector" data-translate="aiLanguageLabel">AI Response Language</label>
+                        <select id="aiLanguageSelector">
+                            <option value="en" data-translate="aiLanguageEnglish">English</option>
+                            <option value="hi" data-translate="aiLanguageHindi">Hindi</option>
+                            <option value="bh" data-translate="aiLanguageBhojpuri">Bhojpuri</option>
+                            <option value="mt" data-translate="aiLanguageMaithili">Maithili</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <span class="btn-text" data-translate="btnGetAdvice">Get AI Advice</span>
+                        <span class="btn-loader" style="display: none;">⏳</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3>AI-Generated Crop Advisory</h3>
+                        <div class="header-actions">
+                            <button id="speakBtn" class="tts-button" aria-label="Read advisory aloud">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"></path>
+                                </svg>
+                            </button>
+                            <span class="ai-badge">🤖 AI Generated</span>
+                        </div>
+                    </div>
+                    <div id="resultContent" class="result-content">
+                        <!-- AI response will be inserted here -->
+                    </div>
+                    <div class="disclaimer-box">
+                        <p><strong>⚠️ Disclaimer:</strong> This is an AI-generated advisory. Please consult local agricultural experts for critical decisions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Section -->
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-card">
+                    <div class="error-icon">❌</div>
+                    <h3>Oops! Something went wrong</h3>
+                    <p id="errorMessage"></p>
+                    <button onclick="document.getElementById('errorSection').style.display='none'" class="btn btn-secondary">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 AgriTech GenAI Platform by eco-innovaters. Built for Indian Farmers.</p>
+        </div>
+    </footer>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/translations.js"></script>
+    <script src="../js/alerts.js"></script>
+    <script src="../js/animations.js"></script>
+    <script src="../js/custom-dropdown.js"></script>
+    <script src="../js/text-to-speech.js"></script>
+
+    <script>
+        // Format structured AI response
+        function formatStructuredResponse(text, element) {
+            // Parse the structured format from AI response
+            const sections = {
+                actions: /✅\s*What you should do:([\s\S]*?)(?=📌|⚠️|🌱|$)/i,
+                why: /📌\s*Why this matters:([\s\S]*?)(?=⚠️|🌱|$)/i,
+                warning: /⚠️\s*Warning:([\s\S]*?)(?=🌱|$)/i,
+                tip: /🌱\s*Tip:([\s\S]*?)$/i
+            };
+            
+            let html = '<div class="structured-response">';
+            
+            // Extract actions
+            const actionsMatch = text.match(sections.actions);
+            if (actionsMatch) {
+                const actionsText = actionsMatch[1].trim();
+                const actionItems = actionsText.split(/[•\-\*]/).filter(item => item.trim());
+                html += '<div class="structured-section"><h4>✅ What you should do:</h4><ul>';
+                actionItems.forEach(item => {
+                    if (item.trim()) html += `<li>${item.trim()}</li>`;
+                });
+                html += '</ul></div>';
+            }
+            
+            // Extract why
+            const whyMatch = text.match(sections.why);
+            if (whyMatch) {
+                html += `<div class="structured-section"><h4>📌 Why this matters:</h4><p>${whyMatch[1].trim()}</p></div>`;
+            }
+            
+            // Extract warning
+            const warningMatch = text.match(sections.warning);
+            if (warningMatch) {
+                html += `<div class="structured-section"><h4>⚠️ Warning:</h4><p>${warningMatch[1].trim()}</p></div>`;
+            }
+            
+            // Extract tip
+            const tipMatch = text.match(sections.tip);
+            if (tipMatch) {
+                html += `<div class="structured-section"><h4>🌱 Tip:</h4><p>${tipMatch[1].trim()}</p></div>`;
+            }
+            
+            // If no structured format found, display as plain text
+            if (!actionsMatch && !whyMatch && !warningMatch && !tipMatch) {
+                html = `<div class="result-content">${text.replace(/\n/g, '<br>')}</div>`;
+            } else {
+                html += '</div>';
+            }
+            
+            element.innerHTML = html;
+        }
+        
+        // Initialize AI language selector and dropdowns
+        document.addEventListener('DOMContentLoaded', function() {
+            // AI Language Selector
+            const aiLangSelector = document.getElementById('aiLanguageSelector');
+            if (aiLangSelector) {
+                const savedLang = localStorage.getItem('aiLanguage') || 'en';
+                aiLangSelector.value = savedLang;
+                aiLangSelector.addEventListener('change', function() {
+                    localStorage.setItem('aiLanguage', this.value);
+                });
+            }
+
+            // Custom Dropdowns
+            setupCustomDropdown(document.getElementById('cropName'), true);
+            setupCustomDropdown(document.getElementById('monthSeason'), true);
+        });
+    </script>
+    <script>
+        document.getElementById('cropForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+                stopSpeaking(); // Stop any ongoing speech
+
+                const cropName = document.getElementById('cropName').value;
+                const location = document.getElementById('location').value;
+                const monthSeason = document.getElementById('monthSeason').value;
+                const aiLanguage = document.getElementById('aiLanguageSelector').value;
+                
+                const btn = e.target.querySelector('button[type="submit"]');
+                const btnText = btn.querySelector('.btn-text');
+                const btnLoader = btn.querySelector('.btn-loader');
+                
+                // Show loading
+                btnText.style.display = 'none';
+                btnLoader.style.display = 'inline';
+                btn.disabled = true;
+                
+                // Hide previous results/errors
+                document.getElementById('resultsSection').style.display = 'none';
+                document.getElementById('errorSection').style.display = 'none';
+                
+                try {
+                    const response = await getCropAdvice(cropName, location, monthSeason, aiLanguage);
+                
+                    if (response.success) {
+                        // Display results with structured format
+                        document.getElementById('resultsSection').style.display = 'block';
+                        const resultContent = document.getElementById('resultContent');
+                        resultContent.innerHTML = '';
+                        resultContent.textContent = response.advice; // Set text content for TTS
+                        
+                        // Format and display structured response
+                        formatStructuredResponse(response.advice, resultContent);
+                    } else {
+                        throw new Error(response.message || 'Failed to get advice');
+                    }
+                } catch (error) {
+                    document.getElementById('errorSection').style.display = 'block';
+                    document.getElementById('errorMessage').textContent = error.message || 'Please check your connection and try again.';
+                } finally {
+                btnText.style.display = 'inline';
+                btnLoader.style.display = 'none';
+                btn.disabled = false;
+            }
+        });
+
+        // Text-to-Speech handler
+        document.getElementById('speakBtn').addEventListener('click', () => {
+            const speakBtn = document.getElementById('speakBtn');
+            const resultContent = document.getElementById('resultContent');
+            const advisoryText = resultContent.textContent;
+            const aiLanguage = document.getElementById('aiLanguageSelector').value;
+
+            if (isSpeaking()) {
+                stopSpeaking();
+            } else {
+                speak(advisoryText, aiLanguage, () => {
+                    speakBtn.classList.remove('speaking');
+                });
+                speakBtn.classList.add('speaking');
+            }
+        });
+        
+        function typeText(text, element) {
+            let index = 0;
+            element.innerHTML = '';
+            const interval = setInterval(() => {
+                if (index < text.length) {
+                    element.innerHTML += text[index];
+                    index++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 10);
+        }
+    </script>
+</body>
+</html>
+
